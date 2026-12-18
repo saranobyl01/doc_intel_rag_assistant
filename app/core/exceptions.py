@@ -1,0 +1,29 @@
+class AppError(Exception):
+    """Base class for expected, user-facing errors."""
+
+    status_code = 400
+    code = "app_error"
+
+    def __init__(self, message: str):
+        super().__init__(message)
+        self.message = message
+
+
+class UnsupportedFileTypeError(AppError):
+    status_code = 415
+    code = "unsupported_file_type"
+
+
+class FileTooLargeError(AppError):
+    status_code = 413
+    code = "file_too_large"
+
+
+class ExtractionError(AppError):
+    status_code = 422
+    code = "extraction_failed"
+
+
+class DocumentNotFoundError(AppError):
+    status_code = 404
+    code = "document_not_found"
