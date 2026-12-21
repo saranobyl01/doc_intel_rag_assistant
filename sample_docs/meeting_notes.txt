@@ -1,0 +1,6 @@
+﻿Project Falcon - Weekly Sync (March 4)
+Attendees: Priya, Marcus, Elena.
+Decision: the launch date moves from April 10 to April 24 because the payment
+integration needs two more weeks of testing.
+Action items: Marcus will finish the API tests by March 15. Elena will update
+the customer FAQ.
