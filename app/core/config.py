@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     data_dir: Path = Path("data")
     max_upload_mb: int = 20
+    chunk_size_chars: int = 1000
+    chunk_overlap_chars: int = 150
 
     @property
     def upload_dir(self) -> Path:

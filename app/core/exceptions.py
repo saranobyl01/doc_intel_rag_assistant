@@ -27,3 +27,8 @@ class ExtractionError(AppError):
 class DocumentNotFoundError(AppError):
     status_code = 404
     code = "document_not_found"
+
+
+class InvalidParameterError(AppError):
+    status_code = 422
+    code = "invalid_parameter"
