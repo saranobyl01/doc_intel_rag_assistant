@@ -1,9 +1,11 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, File, UploadFile
+from fastapi import APIRouter, Depends, File, Query, UploadFile
 
 from app.core.config import Settings, get_settings
+from app.models.chunk import Chunk
 from app.models.documents import DocumentSummary, ExtractedDocument
+from app.services.chunking import chunk_document
 from app.services.document_store import DocumentStore
 from app.services.ingestion import ingest_upload
 
@@ -34,3 +36,24 @@ def list_documents(store: DocumentStore = Depends(get_store)):
 def get_document(doc_id: UUID, store: DocumentStore = Depends(get_store)):
     """Return the full extracted text (handy for debugging extraction quality)."""
     return store.get(doc_id)
+
+
+@router.get("/{doc_id}/chunks", response_model=list[Chunk])
+def preview_chunks(
+    doc_id: UUID,
+    chunk_size: int | None = Query(
+        None, ge=200, le=4000, description="Max characters per chunk"
+    ),
+    overlap: int | None = Query(
+        None, ge=0, le=1000, description="Characters shared by neighbouring chunks"
+    ),
+    settings: Settings = Depends(get_settings),
+    store: DocumentStore = Depends(get_store),
+):
+    """Clean and chunk a stored document on the fly. Use it to experiment with sizes."""
+    doc = store.get(doc_id)
+    return chunk_document(
+        doc,
+        chunk_size or settings.chunk_size_chars,
+        settings.chunk_overlap_chars if overlap is None else overlap,
+    )
