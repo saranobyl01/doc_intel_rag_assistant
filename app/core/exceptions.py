@@ -32,3 +32,8 @@ class DocumentNotFoundError(AppError):
 class InvalidParameterError(AppError):
     status_code = 422
     code = "invalid_parameter"
+
+
+class EmbeddingServiceError(AppError):
+    status_code = 503  # "service unavailable": a dependency (Ollama) isn't working
+    code = "embedding_service_error"

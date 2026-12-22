@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     max_upload_mb: int = 20
     chunk_size_chars: int = 1000
     chunk_overlap_chars: int = 150
+    ollama_base_url: str = "http://localhost:11434"
+    embedding_model: str = "nomic-embed-text"
+    embed_batch_size: int = 16
 
     @property
     def upload_dir(self) -> Path:
@@ -26,6 +29,10 @@ class Settings(BaseSettings):
     @property
     def extracted_dir(self) -> Path:
         return self.data_dir / "extracted"
+
+    @property
+    def chroma_dir(self) -> Path:
+        return self.data_dir / "chroma"
 
     @property
     def max_upload_bytes(self) -> int:
