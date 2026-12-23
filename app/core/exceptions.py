@@ -37,3 +37,8 @@ class InvalidParameterError(AppError):
 class EmbeddingServiceError(AppError):
     status_code = 503  # "service unavailable": a dependency (Ollama) isn't working
     code = "embedding_service_error"
+
+
+class LLMServiceError(AppError):
+    status_code = 503
+    code = "llm_service_error"
