@@ -3,11 +3,16 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, File, Query, UploadFile
 
 from app.core.config import Settings, get_settings
+from app.core.dependencies import get_embedder, get_vector_store
 from app.models.chunk import Chunk
 from app.models.documents import DocumentSummary, ExtractedDocument
+from app.models.search import IndexResult
 from app.services.chunking import chunk_document
 from app.services.document_store import DocumentStore
+from app.services.embeddings import OllamaEmbedder
+from app.services.indexing import index_document
 from app.services.ingestion import ingest_upload
+from app.services.vector_store import VectorStore
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 
@@ -57,3 +62,30 @@ def preview_chunks(
         chunk_size or settings.chunk_size_chars,
         settings.chunk_overlap_chars if overlap is None else overlap,
     )
+
+
+@router.post("/{doc_id}/index", response_model=IndexResult)
+def index_doc(
+    doc_id: UUID,
+    settings: Settings = Depends(get_settings),
+    store: DocumentStore = Depends(get_store),
+    embedder: OllamaEmbedder = Depends(get_embedder),
+    vectors: VectorStore = Depends(get_vector_store),
+):
+    """Embed a stored document and add it to the vector index (safe to repeat)."""
+    doc = store.get(doc_id)
+    count = index_document(doc, settings, embedder, vectors)
+    return IndexResult(
+        doc_id=doc.doc_id,
+        chunks_indexed=count,
+        embedding_model=settings.embedding_model,
+    )
+
+
+@router.delete("/{doc_id}/index")
+def remove_from_index(doc_id: UUID, vectors: VectorStore = Depends(get_vector_store)):
+    """Remove a document's chunks from the vector index (the stored file stays)."""
+    return {
+        "doc_id": str(doc_id),
+        "chunks_removed": vectors.delete_document(str(doc_id)),
+    }
