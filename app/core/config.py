@@ -21,6 +21,15 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://localhost:11434"
     embedding_model: str = "nomic-embed-text"
     embed_batch_size: int = 16
+    llm_model: str = "qwen2.5:3b"
+    llm_num_ctx: int = 4096
+    llm_temperature: float = 0.1
+    llm_max_tokens: int = 512
+    llm_keep_alive: str = "30m"
+    llm_disable_thinking: bool = False
+    rag_top_k: int = 4
+    rag_min_score: float = 0.5
+    rag_max_context_chars: int = 4000
 
     @property
     def upload_dir(self) -> Path:
