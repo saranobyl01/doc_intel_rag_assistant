@@ -1,7 +1,7 @@
 import argparse
 
-from app.core.config import get_settings
-from app.core.dependencies import get_embedder, get_llm, get_vector_store
+from app.core.config import get_llm, get_settings
+from app.core.dependencies import get_embedder, get_vector_store
 from app.core.logging import setup_logging
 from app.services.rag import answer_stream
 
