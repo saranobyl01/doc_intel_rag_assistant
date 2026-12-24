@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     llm_keep_alive: str = "30m"
     llm_disable_thinking: bool = False
     rag_top_k: int = 4
-    rag_min_score: float = 0.5
+    rag_min_score: float = 0.62
     rag_max_context_chars: int = 4000
 
     @property
