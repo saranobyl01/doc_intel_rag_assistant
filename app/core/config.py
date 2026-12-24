@@ -3,6 +3,8 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from app.services.llm import OllamaChat
+
 
 class Settings(BaseSettings):
     """All app configuration. Values come from environment variables or .env."""
@@ -52,3 +54,17 @@ class Settings(BaseSettings):
 def get_settings() -> Settings:
     """Create Settings once and reuse it (lru_cache = remember the result)."""
     return Settings()
+
+
+@lru_cache
+def get_llm() -> OllamaChat:
+    s = get_settings()
+    return OllamaChat(
+        s.ollama_base_url,
+        s.llm_model,
+        s.llm_num_ctx,
+        s.llm_temperature,
+        s.llm_max_tokens,
+        s.llm_keep_alive,
+        s.llm_disable_thinking,
+    )
