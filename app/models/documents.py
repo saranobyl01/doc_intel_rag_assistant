@@ -33,6 +33,11 @@ class DocumentSummary(BaseModel):
     page_count: int | None
     char_count: int
     preview: str
+    index_status: str = (
+        "not_indexed"  # not_indexed | queued | indexing | indexed | failed
+    )
+    chunk_count: int = 0
+    index_error: str | None = None
 
     @classmethod
     def from_document(cls, doc: ExtractedDocument) -> "DocumentSummary":
