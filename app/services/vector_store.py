@@ -1,5 +1,6 @@
 import logging
 import re
+from collections import Counter
 from pathlib import Path
 
 import chromadb
@@ -91,3 +92,8 @@ class VectorStore:
                 )
             )
         return hits
+
+        def chunk_counts(self) -> dict[str, int]:
+            """How many chunks each document has in the index: {doc_id: count}."""
+            metadatas = self._collection.get(include=["metadatas"])["metadatas"]
+            return dict(Counter(m["doc_id"] for m in metadatas))

@@ -30,3 +30,9 @@ class DocumentStore:
             for p in self.directory.glob("*.json")
         ]
         return sorted(docs, key=lambda d: d.created_at, reverse=True)
+
+        def delete(self, doc_id: UUID) -> None:
+            path = self.directory / f"{doc_id}.json"
+            if not path.exists():
+                raise DocumentNotFoundError(f"No document with id {doc_id}")
+            path.unlink()
