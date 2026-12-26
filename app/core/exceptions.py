@@ -42,3 +42,8 @@ class EmbeddingServiceError(AppError):
 class LLMServiceError(AppError):
     status_code = 503
     code = "llm_service_error"
+
+
+class DocumentBusyError(AppError):
+    status_code = 409
+    code = "document_busy"
