@@ -5,8 +5,8 @@ from collections.abc import Iterator
 from fastapi import APIRouter, Depends
 from fastapi.responses import StreamingResponse
 
-from app.core.config import Settings, get_settings
-from app.core.dependencies import get_embedder, get_llm, get_vector_store
+from app.core.config import Settings, get_llm, get_settings
+from app.core.dependencies import get_embedder, get_vector_store
 from app.core.exceptions import AppError
 from app.models.rag import AskRequest, AskResponse
 from app.services.embeddings import OllamaEmbedder
