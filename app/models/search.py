@@ -18,6 +18,7 @@ class SearchHit(BaseModel):
     section: str | None = None
     text: str
     score: float  # cosine similarity: higher = more similar
+    via: str = "meaning"  # why it passed the gate: "meaning", "keywords" or "meaning + keywords"
 
 
 class SearchResponse(BaseModel):
