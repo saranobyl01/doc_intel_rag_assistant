@@ -32,6 +32,11 @@ class Settings(BaseSettings):
     rag_top_k: int = 4
     rag_min_score: float = 0.62
     rag_max_context_chars: int = 4000
+    rag_hybrid: bool = True
+    rag_decompose: bool = True
+    rag_candidates: int = (
+        12  # how many results each search pulls before fusion and gating
+    )
 
     @property
     def upload_dir(self) -> Path:
