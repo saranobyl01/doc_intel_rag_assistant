@@ -5,11 +5,13 @@ ON_TOPIC = [
     "Why was the launch delayed?",
     "What is the meal allowance when travelling?",
     "How many days can I work remotely?",
+    "Who will update the customer FAQ?",
+    "Who will finish the API tests?",
 ]
 OFF_TOPIC = [
     "What is the capital of France?",
     "Recipe for chocolate cake",
-    "How do I train a neural network?",
+    "What is the boiling point of water?",
 ]
 
 embedder, vectors = get_embedder(), get_vector_store()
